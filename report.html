@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue | SheSafe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .form-input:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+        }
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-purple-50/30 text-gray-800">
+
+    <header class="bg-white border-b border-purple-100 sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-purple-700 flex items-center gap-2">
+                <i class="fas fa-shield-heart text-pink-500"></i> SheSafe
+            </a>
+            <nav class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="index.html" class="hover:text-pink-500 transition">Home</a>
+                <a href="emergency.html" class="hover:text-pink-500 transition">Emergency Help</a>
+                <a href="awareness.html" class="hover:text-pink-500 transition">Awareness</a>
+                <a href="report.html" class="text-purple-600 font-bold border-b-2 border-purple-600">Report Issue</a>
+                <a href="tips.html" class="hover:text-pink-500 transition">Safety Tips</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="py-12 text-center bg-white">
+        <div class="container mx-auto px-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Report an Issue</h1>
+            <p class="text-gray-500 text-lg">Your voice matters. Report any problem safely and confidentially.</p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-12 max-w-4xl">
+        <div class="bg-white rounded-3xl shadow-xl shadow-purple-100/50 p-8 md:p-12 border border-purple-50">
+            
+            <form id="reportForm" class="space-y-8">
+                
+                <div class="flex items-center gap-3 p-4 bg-purple-50 rounded-2xl border border-purple-100">
+                    <input type="checkbox" id="anonymous" class="w-5 h-5 accent-purple-600 cursor-pointer" onchange="toggleAnonymous()">
+                    <label for="anonymous" class="font-semibold text-purple-800 cursor-pointer">Report Anonymously</label>
+                    <span class="text-xs text-purple-400 font-normal ml-auto">(Your identity will remain hidden)</span>
+                </div>
+
+                <div id="personalDetails" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="relative">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-4 top-4 text-purple-300"></i>
+                            <input type="text" placeholder="Jane Doe" class="form-input w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl outline-none transition">
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                        <div class="relative">
+                            <i class="fas fa-envelope absolute left-4 top-4 text-purple-300"></i>
+                            <input type="email" placeholder="jane@example.com" class="form-input w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+                        <div class="relative">
+                            <i class="fas fa-phone absolute left-4 top-4 text-purple-300"></i>
+                            <input type="tel" placeholder="+1 234 567 890" class="form-input w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl outline-none transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Type of Issue</label>
+                        <select id="issueType" onchange="handleIssueChange()" class="form-input w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl outline-none transition appearance-none cursor-pointer">
+                            <option value="">Select Category</option>
+                            <option value="Harassment">Harassment</option>
+                            <option value="Domestic Violence">Domestic Violence</option>
+                            <option value="Cyber Crime">Cyber Crime</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="suggestHelp" class="hidden fade-in p-4 bg-pink-50 border-l-4 border-pink-500 rounded-r-xl">
+                    <p id="suggestText" class="text-pink-700 text-sm font-medium"></p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-3">Severity Level</label>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="flex items-center gap-2 cursor-pointer bg-gray-50 px-4 py-2 rounded-lg border hover:bg-gray-100 transition">
+                            <input type="radio" name="severity" value="Low" class="accent-green-500"> <span>Low</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer bg-gray-50 px-4 py-2 rounded-lg border hover:bg-gray-100 transition">
+                            <input type="radio" name="severity" value="Medium" class="accent-yellow-500"> <span>Medium</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer bg-gray-50 px-4 py-2 rounded-lg border hover:bg-gray-100 transition">
+                            <input type="radio" name="severity" value="High" class="accent-red-500"> <span>High (Emergency)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Message / Description</label>
+                    <textarea rows="4" placeholder="Describe the situation in detail..." class="form-input w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl outline-none transition"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Location (Optional)</label>
+                        <div class="relative">
+                            <i class="fas fa-location-dot absolute left-4 top-4 text-purple-300"></i>
+                            <input type="text" placeholder="Enter Street or Area" class="form-input w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl outline-none transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Upload Evidence (Optional)</label>
+                        <input type="file" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100 cursor-pointer">
+                    </div>
+                </div>
+
+                <p class="text-center text-xs text-gray-400 italic">
+                    <i class="fas fa-lock mr-1"></i> Your information will be kept confidential and secure.
+                </p>
+
+                <button type="button" onclick="submitForm()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-purple-200 transition active:scale-95">
+                    Submit Complaint
+                </button>
+            </form>
+
+            <div id="successMessage" class="hidden text-center py-12 fade-in">
+                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Submitted Successfully!</h2>
+                <p class="text-gray-500">Your complaint has been logged securely. We will take necessary action.</p>
+                <button onclick="location.reload()" class="mt-8 text-purple-600 font-bold hover:underline">Report another issue</button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-12 bg-white border-t border-purple-50 text-center">
+        <div class="flex justify-center space-x-6 mb-4 text-gray-400">
+            <a href="#" class="hover:text-purple-600"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-purple-600"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="hover:text-purple-600"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p class="text-gray-400 text-sm">© 2026 SheSafe. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleAnonymous() {
+            const isChecked = document.getElementById('anonymous').checked;
+            const personalDetails = document.getElementById('personalDetails');
+            if (isChecked) {
+                personalDetails.classList.add('hidden');
+            } else {
+                personalDetails.classList.remove('hidden');
+            }
+        }
+
+        function handleIssueChange() {
+            const type = document.getElementById('issueType').value;
+            const suggestBox = document.getElementById('suggestHelp');
+            const suggestText = document.getElementById('suggestText');
+            
+            if (type === 'Cyber Crime') {
+                suggestBox.classList.remove('hidden');
+                suggestText.innerHTML = "💡 <strong>Cyber Safety Tip:</strong> For immediate cybercrime assistance, dial the National Helpline 1930.";
+            } else if (type === 'Domestic Violence') {
+                suggestBox.classList.remove('hidden');
+                suggestText.innerHTML = "💡 <strong>Direct Support:</strong> You can call 181 for dedicated domestic violence counseling.";
+            } else {
+                suggestBox.classList.add('hidden');
+            }
+        }
+
+        function submitForm() {
+            // Hide Form
+            document.getElementById('reportForm').classList.add('hidden');
+            // Show Success
+            document.getElementById('successMessage').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
