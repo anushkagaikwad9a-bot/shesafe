@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Community | SheSafe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .input-focus-effect:focus {
+            border-color: #9333ea;
+            box-shadow: 0 0 0 4px rgba(147, 51, 234, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-purple-50 text-gray-800">
+
+    <nav class="bg-white border-b border-pink-100 py-4 sticky top-0 z-50">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-purple-700 flex items-center gap-2">
+                <i class="fas fa-shield-heart text-pink-500"></i> SheSafe
+            </a>
+            <a href="index.html" class="text-purple-600 hover:text-pink-500 font-medium transition flex items-center gap-2">
+                <i class="fas fa-arrow-left text-sm"></i> Back to Home
+            </a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-6 py-12">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="text-center mb-16">
+                <span class="bg-pink-100 text-pink-600 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider">Community First</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mt-4 mb-4">Join the SheSafe Sisterhood</h1>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">A private, moderated space to share experiences, find mentors, and stay safe together. Your safety is our collective priority.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                
+                <div class="space-y-8">
+                    <div class="flex gap-6 p-6 bg-white rounded-2xl shadow-sm border border-purple-100 hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center text-pink-600 shrink-0">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-lg">Local Support Groups</h3>
+                            <p class="text-gray-500 mt-1">Connect with women in your city for safe commutes and neighborhood watches.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6 p-6 bg-white rounded-2xl shadow-sm border border-purple-100 hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 shrink-0">
+                            <i class="fas fa-user-shield text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-lg">Verified Members Only</h3>
+                            <p class="text-gray-500 mt-1">Every profile is manually verified to ensure a safe and supportive environment for all.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6 p-6 bg-white rounded-2xl shadow-sm border border-purple-100 hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center text-pink-600 shrink-0">
+                            <i class="fas fa-comment-dots text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-lg">24/7 Peer Support</h3>
+                            <p class="text-gray-500 mt-1">Never feel alone. Reach out to our community moderators or peers anytime you need help.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-2xl border border-pink-100 relative">
+                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center text-white shadow-lg">
+                        <i class="fas fa-heart"></i>
+                    </div>
+
+                    <h2 class="text-2xl font-bold mb-8 text-gray-900">Create Your Profile</h2>
+                    
+                    <form action="#" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400">
+                                    <i class="fas fa-user text-sm"></i>
+                                </span>
+                                <input type="text" required placeholder="Jane Doe" 
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 outline-none transition input-focus-effect">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400">
+                                    <i class="fas fa-envelope text-sm"></i>
+                                </span>
+                                <input type="email" required placeholder="jane@example.com" 
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 outline-none transition input-focus-effect">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Contact Number</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400">
+                                    <i class="fas fa-phone-alt text-sm"></i>
+                                </span>
+                                <input type="tel" required placeholder="+1 (555) 000-0000" 
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 outline-none transition input-focus-effect">
+                            </div>
+                            <p class="text-[10px] text-gray-400 mt-1 ml-1">* Used only for emergency verification.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Location (City)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400">
+                                    <i class="fas fa-map-marker-alt text-sm"></i>
+                                </span>
+                                <input type="text" required placeholder="New York, NY" 
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 outline-none transition input-focus-effect">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 rounded-xl shadow-lg transition duration-300 transform hover:-translate-y-1 mt-4">
+                            Join the Community
+                        </button>
+                    </form>
+
+                    <p class="text-center text-xs text-gray-400 mt-8 leading-relaxed">
+                        By joining, you agree to our <a href="#" class="underline hover:text-purple-600">Community Guidelines</a> and <a href="#" class="underline hover:text-purple-600">Privacy Policy</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 py-10 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="text-xl font-bold text-purple-700 mb-4 italic">SheSafe</div>
+            <p class="text-gray-400 text-sm">© 2026 SheSafe Community. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
